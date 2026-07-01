@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Matematika Kelas 1 - SDN 1 Kramat | Penjumlahan 1-20</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+  * { font-family: 'Nunito', sans-serif; }
+  h1, h2, h3, .font-heading { font-family: 'Baloo 2', cursive; }
+
+  body {
+    background: linear-gradient(160deg, #fef6e4 0%, #eaf6ff 50%, #f3e8ff 100%);
+    min-height: 100vh;
+  }
+
+  .card-flip-enter {
+    animation: popIn .35s ease-out;
+  }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(.85) translateY(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .shake {
+    animation: shakeAnim .5s ease;
+  }
+  @keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-8px); }
+    80% { transform: translateX(8px); }
+  }
+
+  .pop-correct {
+    animation: popCorrect .5s ease;
+  }
+  @keyframes popCorrect {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 8px; height: 14px;
+    top: -20px;
+    opacity: 0.95;
+    animation: fall linear forwards;
+    border-radius: 2px;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0.3; }
+  }
+
+  .nav-btn.active {
+    background-color: #fff;
+    color: #7c3aed;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  }
+
+  .diff-tab.active-easy { background-color:#22c55e; color:#fff; }
+  .diff-tab.active-medium { background-color:#f59e0b; color:#fff; }
+  .diff-tab.active-hard { background-color:#ef4444; color:#fff; }
+
+  .scrollbar-thin::-webkit-scrollbar { height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 10px; }
+
+  .option-btn:disabled { cursor: not-allowed; }
+
+  .progress-bar-fill {
+    transition: width .4s ease;
+  }
+</style>
+</head>
+<body class="text-slate-700">
+
+<!-- ======================= HEADER ======================= -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b-4 border-violet-300 shadow-sm">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <img src="logo.png" alt="Logo SDN 1 Kramat"
+        onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%237c3aed%22/%3E%3Ctext x=%2232%22 y=%2240%22 font-size=%2224%22 fill=%22white%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22bold%22%3ESD%3C/text%3E%3C/svg%3E'"
+        class="w-11 h-11 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-violet-400 shrink-0 bg-violet-100">
+      <div class="min-w-0">
+        <h1 class="font-heading text-lg sm:text-2xl font-extrabold text-violet-700 leading-tight truncate">Matematika Kelas 1</h1>
+        <p class="text-xs sm:text-sm text-slate-500 font-semibold truncate">SDN 1 Kramat • Matematika</p>
+      </div>
+    </div>
+    <div class="hidden sm:flex items-center gap-2 bg-violet-100 text-violet-700 font-bold text-sm px-4 py-2 rounded-full">
+      <span>➕ Penjumlahan 1-20</span>
+    </div>
+  </div>
+
+  <!-- Navigasi Utama (SPA) -->
+  <nav class="max-w-6xl mx-auto px-4 pb-3">
+    <div class="flex gap-2 bg-violet-600 p-1.5 rounded-2xl shadow-inner">
+      <button id="navBelajar" onclick="showPage('belajar')"
+        class="nav-btn active flex-1 py-2.5 rounded-xl font-heading font-bold text-sm sm:text-base text-white transition-all">
+        📚 Ruang Belajar
+      </button>
+      <button id="navKuis" onclick="showPage('kuis')"
+        class="nav-btn flex-1 py-2.5 rounded-xl font-heading font-bold text-sm sm:text-base text-white transition-all">
+        🎯 Tantangan Kuis
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ======================= MAIN ======================= -->
+<main class="max-w-6xl mx-auto px-4 py-6 pb-16">
+
+  <!-- ============ PAGE 1: RUANG BELAJAR ============ -->
+  <section id="page-belajar" class="card-flip-enter">
+    <div class="text-center mb-6">
+      <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-violet-700">Ayo Belajar Penjumlahan! 🧮</h2>
+      <p class="text-slate-500 mt-1 text-sm sm:text-base">Pilih tingkat kesulitan, lalu klik kartu untuk melihat penjelasan lengkap ya!</p>
+    </div>
+
+    <!-- Tab Diferensiasi -->
+    <div class="flex gap-2 justify-center mb-6 overflow-x-auto scrollbar-thin pb-1">
+      <button onclick="showDifficulty('easy')" id="tab-easy"
+        class="diff-tab active-easy shrink-0 px-5 py-2.5 rounded-full font-heading font-bold text-sm sm:text-base border-2 border-green-500 text-green-600 transition-all">
+        🟢 Mudah (1-5)
+      </button>
+      <button onclick="showDifficulty('medium')" id="tab-medium"
+        class="diff-tab shrink-0 px-5 py-2.5 rounded-full font-heading font-bold text-sm sm:text-base border-2 border-amber-500 text-amber-600 transition-all">
+        🟡 Sedang (6-10)
+      </button>
+      <button onclick="showDifficulty('hard')" id="tab-hard"
+        class="diff-tab shrink-0 px-5 py-2.5 rounded-full font-heading font-bold text-sm sm:text-base border-2 border-red-500 text-red-600 transition-all">
+        🔴 Sulit (11-20)
+      </button>
+    </div>
+
+    <!-- Konten Materi -->
+    <div id="materi-container"></div>
+  </section>
+
+  <!-- ============ PAGE 2: TANTANGAN KUIS ============ -->
+  <section id="page-kuis" class="hidden card-flip-enter">
+
+    <!-- Header Kuis: skor & progress -->
+    <div id="kuis-header" class="flex items-center justify-between mb-5 gap-3">
+      <div class="bg-white rounded-2xl shadow px-4 py-2.5 flex items-center gap-2 border-2 border-yellow-300">
+        <span class="text-2xl">⭐</span>
+        <div>
+          <p class="text-[10px] uppercase tracking-wide text-slate-400 font-bold leading-none">Skor</p>
+          <p id="score-display" class="font-heading font-extrabold text-lg text-amber-600 leading-tight">0</p>
+        </div>
+      </div>
+      <div class="flex-1 max-w-xs">
+        <p class="text-xs font-bold text-slate-500 mb-1 text-right" id="progress-text">Soal 1 / 5</p>
+        <div class="w-full bg-violet-100 rounded-full h-3 overflow-hidden">
+          <div id="progress-bar" class="progress-bar-fill bg-gradient-to-r from-violet-500 to-fuchsia-500 h-3 rounded-full" style="width:20%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kartu Soal -->
+    <div id="quiz-body"></div>
+
+    <!-- Hasil Akhir -->
+    <div id="quiz-result" class="hidden text-center bg-white rounded-3xl shadow-lg p-8 relative overflow-hidden border-4 border-violet-200"></div>
+  </section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="bg-violet-700 text-violet-100 mt-10">
+  <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <div class="flex items-center gap-3">
+      <img src="foto.jpg" alt="Foto Pengembang"
+        onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%23a78bfa%22/%3E%3Ccircle cx=%2232%22 cy=%2224%22 r=%2211%22 fill=%22%23ede9fe%22/%3E%3Cpath d=%22M12 56c0-13 9-20 20-20s20 7 20 20%22 fill=%22%23ede9fe%22/%3E%3C/svg%3E'"
+        class="w-10 h-10 rounded-full object-cover border-2 border-violet-300 bg-violet-500">
+      <div>
+        <p class="text-xs text-violet-300 font-semibold">Dikembangkan oleh:</p>
+        <p class="font-heading font-bold text-white text-sm sm:text-base">Huna Hikmatut Tarbiyyah</p>
+      </div>
+    </div>
+    <p class="text-xs text-violet-300">© 2026 Media Pembelajaran Matematika • SDN 1 Kramat</p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   DATA MATERI (Diferensiasi: Mudah - Sedang - Sulit)
+========================================================= */
+const materi = {
+  easy: [
+    {
+      icon: "🍎",
+      title: "Menjumlah dengan Jari",
+      short: "Belajar 1 + 1 sampai 3 + 2 pakai jari tangan",
+      color: "from-green-400 to-emerald-500",
+      detail: `
+        <p class="mb-2">Penjumlahan artinya <b>menggabungkan</b> dua kumpulan benda menjadi satu kumpulan yang lebih banyak.</p>
+        <p class="mb-2">Contoh: <b>2 + 3 = ?</b></p>
+        <p class="mb-2">🍎🍎 <span class="text-violet-500 font-bold">+</span> 🍎🍎🍎 = 🍎🍎🍎🍎🍎</p>
+        <p class="mb-2">Jadi, <b>2 + 3 = 5</b>. Ayo coba angkat 2 jari, lalu 3 jari lagi. Hitung semuanya, hasilnya 5 jari!</p>
+        <div class="bg-green-50 border-2 border-dashed border-green-300 rounded-xl p-3 mt-2">
+          <p class="font-bold text-green-700">Contoh sehari-hari:</p>
+          <p>Andi punya 1 permen, ibu memberi 4 permen lagi. Berapa permen Andi sekarang? 1 + 4 = <b>5 permen</b>.</p>
+        </div>`
+    },
+    {
+      icon: "🐣",
+      title: "Angka 1 - 5",
+      short: "Mengenal simbol angka kecil dan urutannya",
+      color: "from-lime-400 to-green-500",
+      detail: `
+        <p class="mb-2">Sebelum menjumlahkan, kita harus hafal urutan angka: <b>1, 2, 3, 4, 5</b>.</p>
+        <p class="mb-2">Setiap angka mewakili jumlah benda. Angka 3 artinya ada 3 benda: 🐣🐣🐣</p>
+        <div class="bg-green-50 border-2 border-dashed border-green-300 rounded-xl p-3 mt-2">
+          <p class="font-bold text-green-700">Contoh sehari-hari:</p>
+          <p>Ada 3 anak ayam di kandang, lalu datang 2 anak ayam baru. 3 + 2 = <b>5 anak ayam</b>.</p>
+        </div>`
+    },
+    {
+      icon: "🎈",
+      title: "Menghitung Maju",
+      short: "Cara cepat: hitung maju dari angka pertama",
+      color: "from-teal-400 to-green-500",
+      detail: `
+        <p class="mb-2">Trik cepat menjumlah: mulai dari angka pertama, lalu <b>hitung maju</b> sebanyak angka kedua.</p>
+        <p class="mb-2">Contoh: <b>4 + 1</b> → mulai dari 4, maju 1 langkah → 5.</p>
+        <p class="mb-2">Contoh: <b>3 + 2</b> → mulai dari 3, maju 2 langkah → 4, 5.</p>
+        <div class="bg-green-50 border-2 border-dashed border-green-300 rounded-xl p-3 mt-2">
+          <p class="font-bold text-green-700">Contoh sehari-hari:</p>
+          <p>Balon Rani ada 3, ayah membelikan 1 lagi. 3 + 1 = <b>4 balon</b>.</p>
+        </div>`
+    }
+  ],
+  medium: [
+    {
+      icon: "🧸",
+      title: "Penjumlahan sampai 10",
+      short: "Menggabungkan dua kumpulan hingga hasil 10",
+      color: "from-amber-400 to-orange-500",
+      detail: `
+        <p class="mb-2">Sekarang kita belajar menjumlah angka yang lebih besar, sampai hasilnya <b>10</b>.</p>
+        <p class="mb-2">Contoh: <b>6 + 3 = ?</b></p>
+        <p class="mb-2">🧸🧸🧸🧸🧸🧸 <span class="text-violet-500 font-bold">+</span> 🧸🧸🧸 = 9 boneka</p>
+        <p class="mb-2">Jadi, <b>6 + 3 = 9</b>.</p>
+        <div class="bg-amber-50 border-2 border-dashed border-amber-300 rounded-xl p-3 mt-2">
+          <p class="font-bold text-amber-700">Contoh sehari-hari:</p>
+          <p>Dina punya 7 pensil warna, kakak memberi 2 lagi. 7 + 2 = <b>9 pensil</b>.</p>
+        </div>`
+    },
+    {
+      icon: "🔟",
+      title: "Pasangan Angka 10",
+      short: "Angka yang jika dijumlah hasilnya tepat 10",
+      color: "from-orange-400 to-amber-500",
+      detail: `
+        <p class="mb-2">Ada pasangan angka istimewa yang jika dijumlah hasilnya <b>10</b>:</p>
+        <p class="mb-2">1+9, 2+8, 3+7, 4+6, 5+5</p>
+        <p class="mb-2">Menghafal pasangan ini membuat kita lebih cepat berhitung!</p>
+        <div class="bg-amber-50 border-2 border-dashed border-amber-300 rounded-xl p-3 mt-2">
+          <p class="font-bold text-amber-700">Contoh sehari-hari:</p>
+          <p>Toko punya 6 kue, lalu ditambah 4 kue baru. 6 + 4 = <b>10 kue</b>, pas satu loyang penuh!</p>
+        </div>`
+    },
+    {
+      icon: "🚗",
+      title: "Soal Cerita Sederhana",
+      short: "Mengubah cerita menjadi kalimat penjumlahan",
+      color: "from-yellow-400 to-orange-500",
+      detail: `
+        <p class="mb-2">Soal cerita bisa diubah menjadi angka. Baca dulu, cari kata "ditambah", "lagi", atau "semua".</p>
+        <p class="mb-2">Contoh: "Ada 5 mobil di parkiran, lalu datang 4 mobil lagi. Berapa mobil sekarang?"</p>
+        <p class="mb-2">Ubah jadi: <b>5 + 4 = 9 mobil</b>.</p>
+        <div class="bg-amber-50 border-2 border-dashed border-amber-300 rounded-xl p-3 mt-2">
+          <p class="font-bold text-amber-700">Tips:</p>
+          <p>Gambar dulu bendanya kalau masih bingung, baru dihitung semua.</p>
+        </div>`
+    }
+  ],
+  hard: [
+    {
+      icon: "🔢",
+      title: "Bilangan Belasan (11-20)",
+      short: "Mengenal angka 11 sampai 20 dan nilai puluhan",
+      color: "from-red-400 to-rose-500",
+      detail: `
+        <p class="mb-2">Bilangan 11-20 disebut <b>bilangan belasan</b>. Bilangan ini terdiri dari 1 puluhan dan sisa satuan.</p>
+        <p class="mb-2">Contoh: <b>13</b> = 1 puluhan (10) + 3 satuan (3) → 10 + 3 = 13.</p>
+        <p class="mb-2"><b>17</b> = 10 + 7</p>
+        <div class="bg-rose-50 border-2 border-dashed border-rose-300 rounded-xl p-3 mt-2">
+          <p class="font-bold text-rose-700">Contoh sehari-hari:</p>
+          <p>Rak buku ada 10 buku, ditambah 5 buku baru. 10 + 5 = <b>15 buku</b>.</p>
+        </div>`
+    },
+    {
+      icon: "🧮",
+      title: "Menjumlah Melewati 10",
+      short: "Trik menjumlah bila hasilnya lebih dari 10",
+      color: "from-rose-400 to-red-500",
+      detail: `
+        <p class="mb-2">Saat menjumlah dan hasilnya lebih dari 10, kita pecah dulu salah satu angka.</p>
+        <p class="mb-2">Contoh: <b>8 + 5 = ?</b></p>
+        <p class="mb-2">Pecah 5 menjadi 2 + 3 → 8 + 2 = 10, lalu 10 + 3 = <b>13</b>.</p>
+        <p class="mb-2">Jadi, <b>8 + 5 = 13</b>.</p>
+        <div class="bg-rose-50 border-2 border-dashed border-rose-300 rounded-xl p-3 mt-2">
+          <p class="font-bold text-rose-700">Contoh sehari-hari:</p>
+          <p>Kelas punya 9 kursi, ditambah 6 kursi pinjaman. 9 + 6 = <b>15 kursi</b>.</p>
+        </div>`
+    },
+    {
+      icon: "🏆",
+      title: "Soal Cerita Bilangan Besar",
+      short: "Latihan soal cerita dengan hasil 11-20",
+      color: "from-pink-500 to-red-500",
+      detail: `
+        <p class="mb-2">Sama seperti soal cerita sebelumnya, tapi sekarang angkanya lebih besar.</p>
+        <p class="mb-2">Contoh: "Budi punya 12 kelereng, temannya memberi 6 kelereng lagi. Berapa kelereng Budi sekarang?"</p>
+        <p class="mb-2">12 + 6 = <b>18 kelereng</b>.</p>
+        <div class="bg-rose-50 border-2 border-dashed border-rose-300 rounded-xl p-3 mt-2">
+          <p class="font-bold text-rose-700">Tips:</p>
+          <p>Jumlahkan dulu satuannya, baru gabungkan dengan puluhan agar tidak bingung.</p>
+        </div>`
+    }
+  ]
+};
+
+let currentDiff = "easy";
+
+function renderMateri(diff) {
+  const container = document.getElementById("materi-container");
+  container.innerHTML = "";
+  const grid = document.createElement("div");
+  grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4";
+
+  materi[diff].forEach((item, idx) => {
+    const cardId = `card-${diff}-${idx}`;
+    const wrapper = document.createElement("div");
+    wrapper.className = "card-flip-enter";
+    wrapper.innerHTML = `
+      <button onclick="toggleCard('${cardId}')" class="w-full text-left bg-white rounded-3xl shadow-md hover:shadow-xl transition-shadow overflow-hidden border-2 border-transparent hover:border-violet-300">
+        <div class="bg-gradient-to-br ${item.color} p-5 flex items-center gap-3">
+          <span class="text-4xl drop-shadow">${item.icon}</span>
+          <div>
+            <h3 class="font-heading font-bold text-white text-lg leading-tight">${item.title}</h3>
+            <p class="text-white/90 text-xs">${item.short}</p>
+          </div>
+        </div>
+        <div class="px-4 py-3 flex items-center justify-between">
+          <span class="text-xs font-bold text-violet-500">Klik untuk lihat penjelasan</span>
+          <span id="${cardId}-arrow" class="text-violet-400 transition-transform">▼</span>
+        </div>
+      </button>
+      <div id="${cardId}" class="hidden bg-violet-50 border-2 border-t-0 border-violet-200 rounded-b-3xl -mt-2 px-5 py-4 text-sm sm:text-base leading-relaxed">
+        ${item.detail}
+      </div>
+    `;
+    grid.appendChild(wrapper);
+  });
+
+  container.appendChild(grid);
+}
+
+function toggleCard(id) {
+  const el = document.getElementById(id);
+  const arrow = document.getElementById(id + "-arrow");
+  const isHidden = el.classList.contains("hidden");
+  el.classList.toggle("hidden");
+  arrow.style.transform = isHidden ? "rotate(180deg)" : "rotate(0deg)";
+  if (isHidden) el.classList.add("card-flip-enter");
+}
+
+function showDifficulty(diff) {
+  currentDiff = diff;
+  ["easy", "medium", "hard"].forEach(d => {
+    document.getElementById(`tab-${d}`).classList.remove(`active-${d}`);
+  });
+  document.getElementById(`tab-${diff}`).classList.add(`active-${diff}`);
+  renderMateri(diff);
+}
+
+/* =========================================================
+   NAVIGASI HALAMAN (SPA)
+========================================================= */
+function showPage(page) {
+  document.getElementById("page-belajar").classList.toggle("hidden", page !== "belajar");
+  document.getElementById("page-kuis").classList.toggle("hidden", page !== "kuis");
+  document.getElementById("navBelajar").classList.toggle("active", page === "belajar");
+  document.getElementById("navKuis").classList.toggle("active", page === "kuis");
+  if (page === "belajar") {
+    document.getElementById("page-belajar").classList.add("card-flip-enter");
+  } else {
+    document.getElementById("page-kuis").classList.add("card-flip-enter");
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =========================================================
+   DATA KUIS (5 soal, campuran mudah-sedang-sulit)
+========================================================= */
+const soalKuis = [
+  { question: "2 + 3 = ?", options: [4, 5, 6, 3], answer: 5, emoji: "🍎", level: "Mudah" },
+  { question: "4 + 1 = ?", options: [5, 6, 4, 3], answer: 5, emoji: "🎈", level: "Mudah" },
+  { question: "6 + 3 = ?", options: [8, 10, 9, 7], answer: 9, emoji: "🧸", level: "Sedang" },
+  { question: "5 + 5 = ?", options: [9, 10, 11, 8], answer: 10, emoji: "🔟", level: "Sedang" },
+  { question: "12 + 6 = ?", options: [16, 17, 18, 19], answer: 18, emoji: "🏆", level: "Sulit" }
+];
+
+let quizIndex = 0;
+let score = 0;
+let answered = false;
+
+function initQuiz() {
+  quizIndex = 0;
+  score = 0;
+  answered = false;
+  document.getElementById("quiz-result").classList.add("hidden");
+  document.getElementById("quiz-body").classList.remove("hidden");
+  document.getElementById("kuis-header").classList.remove("hidden");
+  updateScoreDisplay();
+  renderSoal();
+}
+
+function updateScoreDisplay() {
+  document.getElementById("score-display").textContent = score;
+}
+
+function renderSoal() {
+  answered = false;
+  const soal = soalKuis[quizIndex];
+  const body = document.getElementById("quiz-body");
+
+  document.getElementById("progress-text").textContent = `Soal ${quizIndex + 1} / ${soalKuis.length}`;
+  document.getElementById("progress-bar").style.width = `${((quizIndex) / soalKuis.length) * 100 + 20}%`;
+
+  const levelColor = soal.level === "Mudah" ? "bg-green-100 text-green-700 border-green-400"
+                    : soal.level === "Sedang" ? "bg-amber-100 text-amber-700 border-amber-400"
+                    : "bg-red-100 text-red-700 border-red-400";
+
+  body.innerHTML = `
+    <div id="soal-card" class="card-flip-enter bg-white rounded-3xl shadow-lg p-6 sm:p-8 border-4 border-violet-100">
+      <div class="flex justify-center mb-2">
+        <span class="text-xs font-bold px-3 py-1 rounded-full border-2 ${levelColor}">Tingkat: ${soal.level}</span>
+      </div>
+      <div class="text-center mb-6">
+        <span class="text-5xl">${soal.emoji}</span>
+        <h3 class="font-heading text-3xl sm:text-4xl font-extrabold text-violet-700 mt-3">${soal.question}</h3>
+      </div>
+      <div id="options-grid" class="grid grid-cols-2 gap-3 sm:gap-4">
+        ${soal.options.map(opt => `
+          <button class="option-btn bg-violet-50 hover:bg-violet-100 text-violet-700 font-heading font-extrabold text-2xl sm:text-3xl py-5 rounded-2xl border-2 border-violet-200 transition-all"
+            onclick="checkAnswer(this, ${opt})">${opt}</button>
+        `).join("")}
+      </div>
+      <p id="feedback-text" class="text-center mt-5 font-bold text-lg h-7"></p>
+    </div>
+  `;
+}
+
+function checkAnswer(btn, selected) {
+  if (answered) return;
+  answered = true;
+  const soal = soalKuis[quizIndex];
+  const allBtns = document.querySelectorAll("#options-grid .option-btn");
+  const feedback = document.getElementById("feedback-text");
+  const card = document.getElementById("soal-card");
+
+  allBtns.forEach(b => b.disabled = true);
+
+  if (selected === soal.answer) {
+    score += 20;
+    updateScoreDisplay();
+    btn.classList.remove("bg-violet-50", "border-violet-200", "text-violet-700");
+    btn.classList.add("bg-green-400", "border-green-500", "text-white", "pop-correct");
+    feedback.textContent = "🎉 Benar sekali! Hebat!";
+    feedback.className = "text-center mt-5 font-bold text-lg h-7 text-green-600";
+    launchConfetti();
+  } else {
+    btn.classList.remove("bg-violet-50", "border-violet-200", "text-violet-700");
+    btn.classList.add("bg-red-400", "border-red-500", "text-white", "shake");
+    feedback.textContent = `😅 Belum tepat, jawabannya ${soal.answer}`;
+    feedback.className = "text-center mt-5 font-bold text-lg h-7 text-red-600";
+
+    allBtns.forEach(b => {
+      if (parseInt(b.textContent) === soal.answer) {
+        b.classList.remove("bg-violet-50", "border-violet-200", "text-violet-700");
+        b.classList.add("bg-green-400", "border-green-500", "text-white");
+      }
+    });
+  }
+
+  setTimeout(() => {
+    if (quizIndex < soalKuis.length - 1) {
+      quizIndex++;
+      renderSoal();
+    } else {
+      showResult();
+    }
+  }, 1400);
+}
+
+function showResult() {
+  document.getElementById("progress-bar").style.width = "100%";
+  document.getElementById("progress-text").textContent = `Soal ${soalKuis.length} / ${soalKuis.length}`;
+  document.getElementById("quiz-body").classList.add("hidden");
+
+  const total = soalKuis.length * 20;
+  const percent = Math.round((score / total) * 100);
+  let msg, emoji;
+  if (percent >= 80) { msg = "Luar Biasa! Kamu jagoan matematika!"; emoji = "🏆"; }
+  else if (percent >= 60) { msg = "Bagus sekali! Terus berlatih ya!"; emoji = "🌟"; }
+  else { msg = "Semangat! Ayo belajar lagi di Ruang Belajar!"; emoji = "💪"; }
+
+  const resultBox = document.getElementById("quiz-result");
+  resultBox.classList.remove("hidden");
+  resultBox.innerHTML = `
+    <div class="relative z-10">
+      <span class="text-6xl">${emoji}</span>
+      <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-violet-700 mt-3">${msg}</h3>
+      <p class="text-slate-500 mt-2">Skor akhir kamu:</p>
+      <p class="font-heading text-5xl font-extrabold text-amber-500 my-2">${score} / ${total}</p>
+      <div class="w-full bg-violet-100 rounded-full h-4 my-4 overflow-hidden max-w-xs mx-auto">
+        <div class="bg-gradient-to-r from-amber-400 to-orange-500 h-4 rounded-full" style="width:${percent}%"></div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center mt-6">
+        <button onclick="initQuiz()" class="bg-violet-600 hover:bg-violet-700 text-white font-heading font-bold px-6 py-3 rounded-2xl shadow transition-colors">
+          🔄 Main Lagi
+        </button>
+        <button onclick="showPage('belajar')" class="bg-white border-2 border-violet-300 hover:bg-violet-50 text-violet-700 font-heading font-bold px-6 py-3 rounded-2xl transition-colors">
+          📚 Kembali Belajar
+        </button>
+      </div>
+    </div>
+  `;
+  launchConfetti(60);
+}
+
+function launchConfetti(count = 25) {
+  const colors = ["#f87171", "#fbbf24", "#34d399", "#60a5fa", "#a78bfa", "#f472b6"];
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti-piece";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDuration = (Math.random() * 1.5 + 1.5) + "s";
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 3200);
+  }
+}
+
+/* =========================================================
+   INISIALISASI
+========================================================= */
+renderMateri(currentDiff);
+initQuiz();
+</script>
+</body>
+</html>
